@@ -44,11 +44,32 @@ const chapters = JSON.parse(await readFile(root + '/assets/chapters.json', 'utf8
 assert.equal(chapters.filter(c => c.volume === 1).length, 30);
 assert.equal(chapters.filter(c => c.volume === 2).length, 44);
 for (const chapter of chapters) assert(documents.get(root + `/books/${chapter.book}.html`).ids.has(chapter.id));
+const lessons = JSON.parse(await readFile(root + '/assets/lessons.json','utf8'));
+assert.equal(lessons.length,28);
+assert.equal(new Set(lessons.map(l=>l.id)).size,28);
+for(const lesson of lessons){
+  assert.equal(lesson.roles.length,3);
+  for(const mode of ['broken','fixed']){
+    assert(lesson[mode].length >= 3);
+    for(const frame of lesson[mode]){
+      assert.equal(frame.state.length,3);
+      assert(frame.title && frame.note);
+      assert(['pending','safe','danger'].includes(frame.status));
+      assert(frame.edge.length === 2 && frame.edge.every(i=>Number.isInteger(i)&&i>=0&&i<3));
+    }
+    assert.equal(lesson[mode].at(-1).status,mode==='broken'?'danger':'safe');
+  }
+}
 const map = documents.get(root + '/problems.html').text;
 assert.equal([...map.matchAll(/class="problem-case"/g)].length, 28);
+assert.equal([...map.matchAll(/class="hint"/g)].length,84);
+assert.equal([...map.matchAll(/class="worked-solution"/g)].length,28);
+assert.equal([...map.matchAll(/class="trace-player"/g)].length,28);
+assert(documents.has(root+'/project.html'));
+assert(!documents.get(root+'/project.html').text.includes('{{REFERENCE_CODE}}'));
 for (const file of files.filter(f => /\.(epub|zip)$/.test(f))) {
   const bytes = await readFile(file);
   assert.equal(bytes.subarray(0,2).toString(), 'PK', 'Invalid archive: ' + file);
 }
 assert.equal(failures.length, 0, failures.join('\n'));
-console.log(`Passed: ${links} local links and anchors, 74 chapter targets, 28 mapped problems, JavaScript syntax, and download archive signatures.`);
+console.log(`Passed: ${links} local links and anchors, 74 chapter targets, 28 guided labs, 84 hints, 168 animation frames, capstone coverage, JavaScript syntax, and download archive signatures.`);

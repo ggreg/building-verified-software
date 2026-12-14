@@ -6,6 +6,7 @@ let visible = entries;
 let current;
 document.body.classList.add('map-js');
 function select(entry, navigate = false) {
+  document.dispatchEvent(new CustomEvent('problemchange'));
   current = entry;
   for (const item of entries) {
     item.article.hidden = item !== entry;
