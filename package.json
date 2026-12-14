@@ -1,0 +1,12 @@
+{
+  "name": "building-verified-software",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/verify.mjs",
+    "dev": "node scripts/serve.mjs"
+  }
+}

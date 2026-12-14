@@ -1,0 +1,18 @@
+[
+  {
+    "slug": "dependent-types",
+    "title": "Dependent Types for Engineers",
+    "chapters": 30,
+    "pages": 193,
+    "embeddedLabs": 63,
+    "htmlSha256": "f81f5ac39fd9418eaa48d23ef6434d98368148a247f820bc4b9580f4c4a51b95"
+  },
+  {
+    "slug": "formal-verification",
+    "title": "Formal Verification for Engineers",
+    "chapters": 44,
+    "pages": 382,
+    "embeddedLabs": 55,
+    "htmlSha256": "d0c8ad9ef5f7bd422a7aea4aa3c39bc4eab6b20276ebd5affd734a450c3609a7"
+  }
+]
